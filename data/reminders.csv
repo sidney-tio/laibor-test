@@ -1,0 +1,6 @@
+id,customer_name,phone,type,scheduled_date,last_visit,notes,sent
+1,Maria Gonzalez,555-0201,Follow-Up,2026-03-18,2026-03-11,Check in after keratin treatment,false
+2,Hannah Brooks,555-0202,Appointment Reminder,2026-03-19,2026-02-20,Color appointment tomorrow at 10am,false
+3,Chloe Nguyen,555-0203,Appointment Reminder,2026-03-19,2026-03-05,Blowout tomorrow at 2pm,false
+4,Tanya Robinson,555-0204,Re-engagement,2026-03-18,2025-12-15,Hasn't visited in 3 months — reach out,false
+5,Melissa Park,555-0205,Appointment Reminder,2026-03-20,2026-03-01,Highlights on Friday at 1pm,false

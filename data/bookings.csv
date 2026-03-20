@@ -1,0 +1,9 @@
+id,customer_name,service,stylist,time,status,phone,price
+1,Sarah Mitchell,Balayage + Cut,Emma,09:00,completed,555-0101,180
+2,Jessica Lee,Blowout,Mia,10:00,completed,555-0102,65
+3,Amanda Torres,Color + Treatment,Emma,11:00,in_progress,555-0103,220
+4,Rebecca Chen,Haircut & Style,Zoe,12:00,confirmed,555-0104,75
+5,Nicole Watson,Keratin Treatment,Mia,13:00,confirmed,555-0105,300
+6,Priya Patel,Highlights,Emma,14:30,confirmed,555-0106,160
+7,Lauren Kim,Bridal Trial,Zoe,15:30,confirmed,555-0107,200
+8,Diana Ruiz,Root Touch-Up,Mia,16:00,pending,555-0108,120

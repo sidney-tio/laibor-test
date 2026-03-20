@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Laibor — Hair Studio Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="nav">
+    <div class="nav-brand">
+      <div class="nav-logo">L</div>
+      <span class="nav-title">Lai<span>bor</span></span>
+    </div>
+    <div class="nav-right">
+      <span class="nav-date" id="nav-date"></span>
+      <div class="nav-avatar">S</div>
+    </div>
+  </nav>
+
+  <!-- PAGE -->
+  <div class="page">
+
+    <!-- KPI ROW -->
+    <div class="kpi-row">
+      <div class="kpi-card">
+        <div class="kpi-label">Today's Bookings</div>
+        <div class="kpi-value" id="kpi-bookings">—</div>
+        <div class="kpi-sub">Scheduled appointments</div>
+        <div class="kpi-icon">📅</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Completed</div>
+        <div class="kpi-value" id="kpi-completed">—</div>
+        <div class="kpi-sub">Services finished today</div>
+        <div class="kpi-icon">✅</div>
+      </div>
+      <div class="kpi-card gold">
+        <div class="kpi-label">Est. Revenue</div>
+        <div class="kpi-value" id="kpi-revenue">—</div>
+        <div class="kpi-sub">Completed + in progress</div>
+        <div class="kpi-icon">💰</div>
+      </div>
+      <div class="kpi-card navy">
+        <div class="kpi-label">Google Rating</div>
+        <div class="kpi-value" id="kpi-rating">—</div>
+        <div class="kpi-sub">Average across all reviews</div>
+        <div class="kpi-icon">⭐</div>
+      </div>
+    </div>
+
+    <!-- MAIN GRID -->
+    <div class="main-grid">
+
+      <!-- BOOKINGS PANEL -->
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-title">
+            Today's Schedule
+            <span id="booking-count"></span>
+          </div>
+          <div class="filter-tabs">
+            <button class="filter-tab active" data-filter="all">All</button>
+            <button class="filter-tab" data-filter="confirmed">Confirmed</button>
+            <button class="filter-tab" data-filter="in_progress">In Progress</button>
+            <button class="filter-tab" data-filter="completed">Completed</button>
+            <button class="filter-tab" data-filter="pending">Pending</button>
+          </div>
+        </div>
+        <div class="booking-list" id="booking-list">
+          <div class="empty-state skeleton" style="height:48px;"></div>
+          <div class="empty-state skeleton" style="height:48px;"></div>
+          <div class="empty-state skeleton" style="height:48px;"></div>
+        </div>
+      </div>
+
+      <!-- SIDEBAR -->
+      <div class="sidebar">
+
+        <!-- REMINDERS -->
+        <div class="panel">
+          <div class="panel-header">
+            <div class="panel-title">
+              Customer Reminders
+              <span id="reminder-count"></span>
+            </div>
+          </div>
+          <div class="reminder-list" id="reminder-list">
+            <div class="skeleton" style="height:76px;border-radius:10px;"></div>
+            <div class="skeleton" style="height:76px;border-radius:10px;margin-top:10px;"></div>
+          </div>
+        </div>
+
+        <!-- REVIEWS -->
+        <div class="panel">
+          <div class="panel-header" style="padding-bottom:14px;">
+            <div class="panel-title">Google Reviews</div>
+          </div>
+          <div class="avg-rating-bar">
+            <div class="avg-rating-number" id="avg-rating-number">—</div>
+            <div>
+              <div class="avg-rating-stars" id="avg-rating-stars">☆☆☆☆☆</div>
+              <div class="avg-rating-label" id="avg-rating-label">Loading...</div>
+            </div>
+          </div>
+          <div class="review-list" id="review-list">
+            <div class="skeleton" style="height:80px;border-radius:10px;"></div>
+            <div class="skeleton" style="height:80px;border-radius:10px;margin-top:12px;"></div>
+          </div>
+        </div>
+
+      </div><!-- /sidebar -->
+    </div><!-- /main-grid -->
+  </div><!-- /page -->
+
+  <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
