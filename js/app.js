@@ -188,6 +188,295 @@ function renderReviews() {
   `).join('');
 }
 
+// ── Page Tabs ───────────────────────────────────────────────────────────
+function setupPageTabs() {
+  document.querySelectorAll('.page-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.page-tab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      tab.classList.add('active');
+      document.getElementById(`panel-${tab.dataset.tab}`).classList.add('active');
+    });
+  });
+}
+
+// ── Schedule Detail ─────────────────────────────────────────────────────
+function renderScheduleDetail() {
+  const revenue = bookings
+    .filter(b => b.status === 'completed' || b.status === 'in_progress')
+    .reduce((s, b) => s + Number(b.price), 0);
+  const avgVal = bookings.length
+    ? Math.round(bookings.reduce((s, b) => s + Number(b.price), 0) / bookings.length)
+    : 0;
+  const stylists = [...new Set(bookings.map(b => b.stylist))];
+
+  const stylistRows = stylists.map(name => {
+    const rows = bookings.filter(b => b.stylist === name);
+    const rev = rows
+      .filter(b => b.status === 'completed' || b.status === 'in_progress')
+      .reduce((s, b) => s + Number(b.price), 0);
+    return { name, count: rows.length, revenue: rev };
+  }).sort((a, b) => b.count - a.count);
+
+  const statusList = ['completed', 'in_progress', 'confirmed', 'pending'].map(s => ({
+    status: s, count: bookings.filter(b => b.status === s).length
+  }));
+
+  document.getElementById('panel-schedule').innerHTML = `
+    <div class="detail-stats">
+      <div class="detail-stat">
+        <div class="detail-stat-label">Est. Revenue</div>
+        <div class="detail-stat-value">$${revenue.toLocaleString()}</div>
+      </div>
+      <div class="detail-stat">
+        <div class="detail-stat-label">Avg Booking Value</div>
+        <div class="detail-stat-value">$${avgVal}</div>
+      </div>
+      <div class="detail-stat">
+        <div class="detail-stat-label">Stylists Working</div>
+        <div class="detail-stat-value">${stylists.length}</div>
+      </div>
+    </div>
+
+    <div class="detail-grid">
+      <div class="panel">
+        <div class="panel-header" style="padding-bottom:14px;">
+          <div class="panel-title">By Stylist</div>
+        </div>
+        <table class="data-table">
+          <thead>
+            <tr><th>Stylist</th><th>Bookings</th><th>Revenue</th></tr>
+          </thead>
+          <tbody>
+            ${stylistRows.map(s => `
+              <tr>
+                <td style="font-weight:600;">${s.name}</td>
+                <td>${s.count}</td>
+                <td style="font-weight:700;">$${s.revenue.toLocaleString()}</td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header" style="padding-bottom:14px;">
+          <div class="panel-title">By Status</div>
+        </div>
+        <div class="status-breakdown">
+          ${statusList.map(s => `
+            <div class="status-row">
+              <div class="status-row-left">
+                <div class="status-dot ${s.status}"></div>
+                <span class="status-name">${s.status.replace('_', ' ')}</span>
+              </div>
+              <span class="status-count">${s.count}</span>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-header" style="padding-bottom:14px;">
+        <div class="panel-title">All Bookings</div>
+      </div>
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Time</th><th>Customer</th><th>Service</th>
+            <th>Stylist</th><th>Phone</th><th>Price</th><th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${bookings.map(b => `
+            <tr>
+              <td style="font-weight:700;color:var(--navy);">${b.time}</td>
+              <td style="font-weight:600;">${b.customer_name}</td>
+              <td>${b.service}</td>
+              <td>${b.stylist}</td>
+              <td style="color:var(--text-muted);">${b.phone}</td>
+              <td style="font-weight:700;">$${b.price}</td>
+              <td><span class="badge badge-${b.status}">${b.status.replace('_', ' ')}</span></td>
+            </tr>
+          `).join('')}
+        </tbody>
+      </table>
+    </div>
+  `;
+}
+
+// ── Reminders Detail ────────────────────────────────────────────────────
+function renderRemindersDetail() {
+  const pending = reminders.filter(r => r.sent !== 'true').length;
+  const sent = reminders.filter(r => r.sent === 'true').length;
+  const types = [...new Set(reminders.map(r => r.type))];
+
+  document.getElementById('panel-reminders').innerHTML = `
+    <div class="detail-stats">
+      <div class="detail-stat">
+        <div class="detail-stat-label">Total</div>
+        <div class="detail-stat-value">${reminders.length}</div>
+      </div>
+      <div class="detail-stat">
+        <div class="detail-stat-label">Pending</div>
+        <div class="detail-stat-value">${pending}</div>
+      </div>
+      <div class="detail-stat">
+        <div class="detail-stat-label">Sent</div>
+        <div class="detail-stat-value">${sent}</div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-header" style="padding-bottom:14px;">
+        <div class="panel-title">All Reminders</div>
+      </div>
+      <div style="padding: 14px 22px 18px;">
+        ${types.map(type => `
+          <div class="type-group">
+            <div class="type-group-label">${type}</div>
+            ${reminders.filter(r => r.type === type).map(r => `
+              <div class="reminder-detail-card ${r.sent === 'true' ? 'sent' : ''}">
+                <div class="reminder-detail-header">
+                  <span class="reminder-detail-name">${r.customer_name}</span>
+                  <span class="badge ${badgeClass(r.type)}">${badgeLabel(r.type)}</span>
+                </div>
+                <div class="reminder-detail-meta">
+                  <div class="reminder-detail-field">
+                    <strong>Phone</strong>${r.phone}
+                  </div>
+                  <div class="reminder-detail-field">
+                    <strong>Scheduled</strong>${fmtDate(r.scheduled_date)}
+                  </div>
+                  <div class="reminder-detail-field">
+                    <strong>Last Visit</strong>${fmtDate(r.last_visit)}
+                  </div>
+                  <div class="reminder-detail-field">
+                    <strong>Status</strong>${r.sent === 'true' ? '✓ Sent' : 'Pending'}
+                  </div>
+                </div>
+                <div class="reminder-detail-notes">${r.notes}</div>
+              </div>
+            `).join('')}
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  `;
+}
+
+// ── Reviews Detail ──────────────────────────────────────────────────────
+function renderReviewsDetail() {
+  const avg = reviews.length
+    ? (reviews.reduce((s, r) => s + Number(r.rating), 0) / reviews.length).toFixed(1)
+    : '—';
+  const needsReply = reviews.filter(r => r.replied !== 'true').length;
+  const dist = [5, 4, 3, 2, 1].map(n => ({
+    rating: n,
+    count: reviews.filter(r => Number(r.rating) === n).length
+  }));
+
+  document.getElementById('panel-reviews').innerHTML = `
+    <div class="detail-stats">
+      <div class="detail-stat">
+        <div class="detail-stat-label">Avg Rating</div>
+        <div class="detail-stat-value">${avg} <span style="font-size:14px;font-weight:500;color:var(--text-muted);">/ 5</span></div>
+      </div>
+      <div class="detail-stat">
+        <div class="detail-stat-label">Total Reviews</div>
+        <div class="detail-stat-value">${reviews.length}</div>
+      </div>
+      <div class="detail-stat">
+        <div class="detail-stat-label">Needs Reply</div>
+        <div class="detail-stat-value">${needsReply}</div>
+      </div>
+    </div>
+
+    <div class="detail-grid">
+      <div class="panel">
+        <div class="panel-header" style="padding-bottom:14px;">
+          <div class="panel-title">Rating Distribution</div>
+        </div>
+        <div class="rating-dist">
+          ${dist.map(d => `
+            <div class="rating-row">
+              <span class="rating-label">${d.rating}★</span>
+              <div class="rating-bar-track">
+                <div class="rating-bar-fill" style="width:${reviews.length ? Math.round(d.count / reviews.length * 100) : 0}%;"></div>
+              </div>
+              <span class="rating-count">${d.count}</span>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header" style="padding-bottom:14px;">
+          <div class="panel-title">Reply Status</div>
+        </div>
+        <div class="status-breakdown">
+          <div class="status-row">
+            <div class="status-row-left">
+              <div class="status-dot completed"></div>
+              <span class="status-name">Replied</span>
+            </div>
+            <span class="status-count">${reviews.filter(r => r.replied === 'true').length}</span>
+          </div>
+          <div class="status-row">
+            <div class="status-row-left">
+              <div class="status-dot pending"></div>
+              <span class="status-name">Needs Reply</span>
+            </div>
+            <span class="status-count">${needsReply}</span>
+          </div>
+        </div>
+        ${needsReply > 0 ? `
+          <div style="padding: 0 22px 18px; border-top: 1px solid var(--border);">
+            <div style="font-size:11px;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.5px;padding:12px 0 8px;">Awaiting Reply</div>
+            ${reviews.filter(r => r.replied !== 'true').map(r => `
+              <div style="padding:10px 0;border-bottom:1px solid var(--border);">
+                <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px;">
+                  <span style="font-size:13px;font-weight:600;">${r.customer_name}</span>
+                  <span style="color:var(--gold);font-size:12px;letter-spacing:1px;">${stars(Number(r.rating))}</span>
+                </div>
+                <div style="font-size:12px;color:var(--text-muted);">"${r.comment}"</div>
+              </div>
+            `).join('')}
+          </div>
+        ` : ''}
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-header" style="padding-bottom:14px;">
+        <div class="panel-title">All Reviews</div>
+      </div>
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Customer</th><th>Date</th><th>Rating</th><th>Comment</th><th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${reviews.map(r => `
+            <tr>
+              <td style="font-weight:600;">${r.customer_name}</td>
+              <td style="color:var(--text-muted);">${fmtDate(r.date)}</td>
+              <td style="color:var(--gold);letter-spacing:1px;">${stars(Number(r.rating))}</td>
+              <td style="color:var(--text-muted);font-size:12px;max-width:300px;">"${r.comment}"</td>
+              <td>${r.replied === 'true'
+                ? '<span class="review-replied">✓ Replied</span>'
+                : '<span class="review-needs-reply">⚠ Needs reply</span>'
+              }</td>
+            </tr>
+          `).join('')}
+        </tbody>
+      </table>
+    </div>
+  `;
+}
+
 // ── Init ───────────────────────────────────────────────────────────────
 async function init() {
   // Set today's date in nav
@@ -211,6 +500,10 @@ async function init() {
     renderReminders();
     updateReminderCount();
     renderReviews();
+    setupPageTabs();
+    renderScheduleDetail();
+    renderRemindersDetail();
+    renderReviewsDetail();
   } catch (err) {
     console.error('Failed to load data:', err);
     document.getElementById('booking-list').innerHTML =

@@ -54,68 +54,91 @@
       </div>
     </div>
 
-    <!-- MAIN GRID -->
-    <div class="main-grid">
+    <!-- TAB NAV -->
+    <div class="page-tabs">
+      <button class="page-tab active" data-tab="overview">Overview</button>
+      <button class="page-tab" data-tab="schedule">Schedule</button>
+      <button class="page-tab" data-tab="reminders">Reminders</button>
+      <button class="page-tab" data-tab="reviews">Reviews</button>
+    </div>
 
-      <!-- BOOKINGS PANEL -->
-      <div class="panel">
-        <div class="panel-header">
-          <div class="panel-title">
-            Today's Schedule
-            <span id="booking-count"></span>
-          </div>
-          <div class="filter-tabs">
-            <button class="filter-tab active" data-filter="all">All</button>
-            <button class="filter-tab" data-filter="confirmed">Confirmed</button>
-            <button class="filter-tab" data-filter="in_progress">In Progress</button>
-            <button class="filter-tab" data-filter="completed">Completed</button>
-            <button class="filter-tab" data-filter="pending">Pending</button>
-          </div>
-        </div>
-        <div class="booking-list" id="booking-list">
-          <div class="empty-state skeleton" style="height:48px;"></div>
-          <div class="empty-state skeleton" style="height:48px;"></div>
-          <div class="empty-state skeleton" style="height:48px;"></div>
-        </div>
-      </div>
+    <!-- OVERVIEW TAB -->
+    <div class="tab-panel active" id="panel-overview">
 
-      <!-- SIDEBAR -->
-      <div class="sidebar">
+      <!-- MAIN GRID -->
+      <div class="main-grid">
 
-        <!-- REMINDERS -->
+        <!-- BOOKINGS PANEL -->
         <div class="panel">
           <div class="panel-header">
             <div class="panel-title">
-              Customer Reminders
-              <span id="reminder-count"></span>
+              Today's Schedule
+              <span id="booking-count"></span>
+            </div>
+            <div class="filter-tabs">
+              <button class="filter-tab active" data-filter="all">All</button>
+              <button class="filter-tab" data-filter="confirmed">Confirmed</button>
+              <button class="filter-tab" data-filter="in_progress">In Progress</button>
+              <button class="filter-tab" data-filter="completed">Completed</button>
+              <button class="filter-tab" data-filter="pending">Pending</button>
             </div>
           </div>
-          <div class="reminder-list" id="reminder-list">
-            <div class="skeleton" style="height:76px;border-radius:10px;"></div>
-            <div class="skeleton" style="height:76px;border-radius:10px;margin-top:10px;"></div>
+          <div class="booking-list" id="booking-list">
+            <div class="empty-state skeleton" style="height:48px;"></div>
+            <div class="empty-state skeleton" style="height:48px;"></div>
+            <div class="empty-state skeleton" style="height:48px;"></div>
           </div>
         </div>
 
-        <!-- REVIEWS -->
-        <div class="panel">
-          <div class="panel-header" style="padding-bottom:14px;">
-            <div class="panel-title">Google Reviews</div>
-          </div>
-          <div class="avg-rating-bar">
-            <div class="avg-rating-number" id="avg-rating-number">—</div>
-            <div>
-              <div class="avg-rating-stars" id="avg-rating-stars">☆☆☆☆☆</div>
-              <div class="avg-rating-label" id="avg-rating-label">Loading...</div>
+        <!-- SIDEBAR -->
+        <div class="sidebar">
+
+          <!-- REMINDERS -->
+          <div class="panel">
+            <div class="panel-header">
+              <div class="panel-title">
+                Customer Reminders
+                <span id="reminder-count"></span>
+              </div>
+            </div>
+            <div class="reminder-list" id="reminder-list">
+              <div class="skeleton" style="height:76px;border-radius:10px;"></div>
+              <div class="skeleton" style="height:76px;border-radius:10px;margin-top:10px;"></div>
             </div>
           </div>
-          <div class="review-list" id="review-list">
-            <div class="skeleton" style="height:80px;border-radius:10px;"></div>
-            <div class="skeleton" style="height:80px;border-radius:10px;margin-top:12px;"></div>
-          </div>
-        </div>
 
-      </div><!-- /sidebar -->
-    </div><!-- /main-grid -->
+          <!-- REVIEWS -->
+          <div class="panel">
+            <div class="panel-header" style="padding-bottom:14px;">
+              <div class="panel-title">Google Reviews</div>
+            </div>
+            <div class="avg-rating-bar">
+              <div class="avg-rating-number" id="avg-rating-number">—</div>
+              <div>
+                <div class="avg-rating-stars" id="avg-rating-stars">☆☆☆☆☆</div>
+                <div class="avg-rating-label" id="avg-rating-label">Loading...</div>
+              </div>
+            </div>
+            <div class="review-list" id="review-list">
+              <div class="skeleton" style="height:80px;border-radius:10px;"></div>
+              <div class="skeleton" style="height:80px;border-radius:10px;margin-top:12px;"></div>
+            </div>
+          </div>
+
+        </div><!-- /sidebar -->
+      </div><!-- /main-grid -->
+
+    </div><!-- /panel-overview -->
+
+    <!-- SCHEDULE TAB -->
+    <div class="tab-panel" id="panel-schedule"></div>
+
+    <!-- REMINDERS TAB -->
+    <div class="tab-panel" id="panel-reminders"></div>
+
+    <!-- REVIEWS TAB -->
+    <div class="tab-panel" id="panel-reviews"></div>
+
   </div><!-- /page -->
 
   <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
